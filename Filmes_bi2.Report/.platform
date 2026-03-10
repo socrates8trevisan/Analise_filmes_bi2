@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Filmes_bi2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4dadb8af-a970-491e-8a60-70ac0a212e52"
+  }
+}

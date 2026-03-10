@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Filmes_bi2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "857d3f39-3686-4de6-ba63-6ff220415e19"
+  }
+}

@@ -1,0 +1,691 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"imdb_movies\",\"Erros em imdb_movies\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.132.1053.0 (24.08)"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "pt-BR",
+    "cultures": [
+      {
+        "name": "pt-BR",
+        "linguisticMetadata": {
+          "content": {
+            "Language": "en-US",
+            "Version": "1.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "Erros em imdb_movies",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "Fonte = imdb_movies,",
+          "  #\"Incompatibilidades de Tipo Detectadas\" = let",
+          "    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Fonte, Table.ColumnsOfType(Fonte, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),",
+          "    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),",
+          "    fieldNames = Record.FieldNames(recordTypeFields),",
+          "    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),",
+          "    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = \"O tipo do valor não corresponde ao tipo da coluna.\", Detail = v], fieldTypes{i}})",
+          "in",
+          "    Table.TransformColumns(Fonte, pairs),",
+          "  #\"Índice Adicionado\" = Table.AddIndexColumn(#\"Incompatibilidades de Tipo Detectadas\", \"Número da Linha\" ,1),",
+          "  #\"Erros Mantidos\" = Table.SelectRowsWithErrors(#\"Índice Adicionado\", {\"Id\", \"título\", \"ano\", \"Duração total em minutos\", \"curta ou duradoura\", \"filmes do IMDb\", \"Avaliação do IMDb\", \"votação\", \"budget\", \"gross_world_wide\", \"gross_us_canada\", \"gross_opening_weekend\", \"director\", \"writer\", \"star\", \"genre\", \"country_origin\", \"filming_location\", \"production_company\", \"language\", \"ganhador\", \"nomination\", \"oscar\"}),",
+          "  #\"Colunas Reordenadas\" = Table.ReorderColumns(#\"Erros Mantidos\", {\"Número da Linha\", \"Id\", \"título\", \"ano\", \"Duração total em minutos\", \"curta ou duradoura\", \"filmes do IMDb\", \"Avaliação do IMDb\", \"votação\", \"budget\", \"gross_world_wide\", \"gross_us_canada\", \"gross_opening_weekend\", \"director\", \"writer\", \"star\", \"genre\", \"country_origin\", \"filming_location\", \"production_company\", \"language\", \"ganhador\", \"nomination\", \"oscar\"})",
+          "in",
+          "  #\"Colunas Reordenadas\""
+        ],
+        "kind": "m",
+        "lineageTag": "e1857abf-4451-4ed5-a1a0-f2af9ddc6420",
+        "queryGroup": "Erros na Consulta - 10/03/2026 10:23:52"
+      }
+    ],
+    "queryGroups": [
+      {
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ],
+        "description": "Erros nas consultas que foram carregadas em 10/03/2026 10:23:52.",
+        "folder": "Erros na Consulta - 10/03/2026 10:23:52"
+      }
+    ],
+    "sourceQueryCulture": "pt-BR",
+    "tables": [
+      {
+        "name": "imdb_movies",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Id",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b3f5d353-6e3b-415b-af0a-382e1a6d93fe",
+            "sourceColumn": "Id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "título",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d00d2281-da2d-4eca-a5ac-d86f0db123cf",
+            "sourceColumn": "título",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ano",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "9d90f6ef-92cd-4523-a22c-f7d27658d30e",
+            "sourceColumn": "ano",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Duração total em minutos",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "21d59310-d983-4975-a335-b13d3aa35dba",
+            "sourceColumn": "Duração total em minutos",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "curta ou duradoura",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9ec1bfd2-5a3d-4701-978e-42bb795c9969",
+            "sourceColumn": "curta ou duradoura",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "filmes do IMDb",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1322f4b0-9166-4b2e-a75a-ef795530296d",
+            "sourceColumn": "filmes do IMDb",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Avaliação do IMDb",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "ebca8d83-b7f5-4a5a-bf2a-fe86a95602b8",
+            "sourceColumn": "Avaliação do IMDb",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "votação",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "6f0e140c-7e23-4752-a03e-7b3dcde4bff0",
+            "sourceColumn": "votação",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "budget",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "0b19b625-4ce5-4f4c-be48-29477f286952",
+            "sourceColumn": "budget",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "gross_world_wide",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-BR\"}"
+              }
+            ],
+            "dataType": "decimal",
+            "formatString": "\"R$\"\\ #,0.###############;-\"R$\"\\ #,0.###############;\"R$\"\\ #,0.###############",
+            "lineageTag": "65f5831e-c904-40ad-97ec-27eab2495e05",
+            "sourceColumn": "gross_world_wide",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "gross_us_canada",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-BR\"}"
+              }
+            ],
+            "dataType": "decimal",
+            "formatString": "\"R$\"\\ #,0.###############;-\"R$\"\\ #,0.###############;\"R$\"\\ #,0.###############",
+            "lineageTag": "f421593d-9424-4999-8b49-00320ca74b1f",
+            "sourceColumn": "gross_us_canada",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "gross_opening_weekend",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-BR\"}"
+              }
+            ],
+            "dataType": "decimal",
+            "formatString": "\"R$\"\\ #,0.###############;-\"R$\"\\ #,0.###############;\"R$\"\\ #,0.###############",
+            "lineageTag": "cda38dd7-370f-49c2-99c2-dfb75779baa6",
+            "sourceColumn": "gross_opening_weekend",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "director",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "5d236ea7-6062-4dd9-9234-74b9e0c20fcb",
+            "sourceColumn": "director",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "writer",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7b735a56-db4e-4bc2-85b2-7a907e60a5a5",
+            "sourceColumn": "writer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "star",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a38c4c39-8fbd-4630-9c32-73ecae97c818",
+            "sourceColumn": "star",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "genre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "39afa2e0-1870-48de-9565-5de5273f0795",
+            "sourceColumn": "genre",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country_origin",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "788a8a39-907d-420a-a91a-609b57afa0d3",
+            "sourceColumn": "country_origin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "filming_location",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9b494f7e-2791-4a7c-911a-fec7c3944bce",
+            "sourceColumn": "filming_location",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "production_company",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9f9af29f-18ff-47fb-bac9-7cecbe772233",
+            "sourceColumn": "production_company",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "language",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "0b9fa625-82b4-4235-9017-51cf23bcaca3",
+            "sourceColumn": "language",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ganhador",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "919aded7-bd65-4c5f-9cb1-c36ba6df0585",
+            "sourceColumn": "ganhador",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "nomination",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "f0facef8-a8f4-4c4a-b075-af9fc813c4b3",
+            "sourceColumn": "nomination",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "oscar",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "40695a73-e069-4f72-93cd-ddf944b7d493",
+            "sourceColumn": "oscar",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "d292c0be-d976-4005-b709-0230b04b9176",
+        "partitions": [
+          {
+            "name": "imdb_movies",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(File.Contents(\"C:\\Users\\socrates.trevisan\\Downloads\\filmes_nova - world_imdb_movies_top_movies_per_year.csv\"),[Delimiter=\",\", Columns=24, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Tipo Alterado\" = Table.TransformColumnTypes(Fonte,{{\"Column1\", type text}, {\"Column2\", type text}, {\"Column3\", type text}, {\"Column4\", type text}, {\"Column5\", type text}, {\"Column6\", type text}, {\"Column7\", type text}, {\"Column8\", type text}, {\"Column9\", type text}, {\"Column10\", type text}, {\"Column11\", type text}, {\"Column12\", type text}, {\"Column13\", type text}, {\"Column14\", type text}, {\"Column15\", type text}, {\"Column16\", type text}, {\"Column17\", type text}, {\"Column18\", type text}, {\"Column19\", type text}, {\"Column20\", type text}, {\"Column21\", type text}, {\"Column22\", type text}, {\"Column23\", type text}, {\"Column24\", type text}}),",
+                "    #\"Linhas Filtradas\" = Table.SelectRows(#\"Tipo Alterado\", each ([Column1] <> \"\")),",
+                "    #\"Colunas Renomeadas\" = Table.RenameColumns(#\"Linhas Filtradas\",{{\"Column1\", \"ID\"}, {\"Column2\", \"title\"}, {\"Column3\", \"link\"}, {\"Column4\", \"year\"}, {\"Column5\", \"Duration\"}, {\"Column6\", \"ratingMap\"}, {\"Column7\", \"ratingImbd\"}}),",
+                "    #\"Linhas Filtradas1\" = Table.SelectRows(#\"Colunas Renomeadas\", each [Duration] <> null and [Duration] <> \"\"),",
+                "    #\"Linhas Filtradas2\" = Table.SelectRows(#\"Linhas Filtradas1\", each [ratingMap] <> null and [ratingMap] <> \"\"),",
+                "    #\"Linhas Filtradas3\" = Table.SelectRows(#\"Linhas Filtradas2\", each [ratingImbd] <> null and [ratingImbd] <> \"\"),",
+                "    #\"Linhas Filtradas4\" = Table.SelectRows(#\"Linhas Filtradas3\", each [Column8] <> null and [Column8] <> \"\"),",
+                "    #\"Linhas Filtradas5\" = Table.SelectRows(#\"Linhas Filtradas4\", each [Column9] <> null and [Column9] <> \"\"),",
+                "    #\"Linhas Filtradas6\" = Table.SelectRows(#\"Linhas Filtradas5\", each [Column10] <> null and [Column10] <> \"\"),",
+                "    #\"Linhas Filtradas7\" = Table.SelectRows(#\"Linhas Filtradas6\", each [Column11] <> null and [Column11] <> \"\"),",
+                "    #\"Linhas Filtradas8\" = Table.SelectRows(#\"Linhas Filtradas7\", each [Column12] <> null and [Column12] <> \"\"),",
+                "    #\"Linhas Filtradas9\" = Table.SelectRows(#\"Linhas Filtradas8\", each [Column19] <> null and [Column19] <> \"\"),",
+                "    #\"Linhas Filtradas10\" = Table.SelectRows(#\"Linhas Filtradas9\", each [Column20] <> null and [Column20] <> \"\"),",
+                "    #\"Colunas Removidas\" = Table.RemoveColumns(#\"Linhas Filtradas10\",{\"Column21\", \"link\"}),",
+                "    #\"Colunas Renomeadas1\" = Table.RenameColumns(#\"Colunas Removidas\",{{\"Column8\", \"vote\"}, {\"Column9\", \"budget\"}, {\"Column10\", \"groos world wide\"}}),",
+                "    #\"Linhas Filtradas11\" = Table.SelectRows(#\"Colunas Renomeadas1\", each true),",
+                "    #\"Linhas Filtradas12\" = Table.SelectRows(#\"Linhas Filtradas11\", each [Column14] <> null and [Column14] <> \"\"),",
+                "    #\"Duplicatas Removidas\" = Table.Distinct(#\"Linhas Filtradas12\", {\"ID\"}),",
+                "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(#\"Duplicatas Removidas\", [PromoteAllScalars=true]),",
+                "    #\"Tipo Alterado1\" = Table.TransformColumnTypes(#\"Cabeçalhos Promovidos\",{{\"id\", type text}, {\"title\", type text}, {\"year\", Int64.Type}, {\"duration\", type text}, {\"rating_mpa\", type text}, {\"rating_imdb\", Int64.Type}, {\"vote\", Int64.Type}, {\"budget\", Int64.Type}, {\"gross_world_wide\", Int64.Type}, {\"gross_us_canada\", Currency.Type}, {\"gross_opening_weekend\", Int64.Type}, {\"director\", type text}, {\"writer\", type text}, {\"star\", type text}, {\"genre\", type text}, {\"country_origin\", type text}, {\"filming_location\", type text}, {\"production_company\", type text}, {\"language\", type text}, {\"win\", Int64.Type}, {\"nomination\", Int64.Type}, {\"oscar\", Int64.Type}}),",
+                "    #\"Colunas Renomeadas2\" = Table.RenameColumns(#\"Tipo Alterado1\",{{\"id\", \"Id\"}, {\"title\", \"título\"}, {\"year\", \"ano\"}, {\"duration\", \"Duração\"}, {\"rating_mpa\", \"filmes do IMDb\"}, {\"vote\", \"votação\"}, {\"rating_imdb\", \"Avaliação do IMDb\"}}),",
+                "    #\"Tipo Alterado2\" = Table.TransformColumnTypes(#\"Colunas Renomeadas2\",{{\"gross_world_wide\", Currency.Type}, {\"gross_opening_weekend\", Currency.Type}}),",
+                "    #\"Colunas Renomeadas3\" = Table.RenameColumns(#\"Tipo Alterado2\",{{\"win\", \"ganhador\"}}),",
+                "    #\"Linhas Filtradas13\" = Table.SelectRows(#\"Colunas Renomeadas3\", each true),",
+                "    #\"Texto em Maiúscula\" = Table.TransformColumns(#\"Linhas Filtradas13\",{{\"título\", Text.Upper, type text}}),",
+                "    #\"Texto Aparado\" = Table.TransformColumns(#\"Texto em Maiúscula\",{{\"genre\", Text.Trim, type text}}),",
+                "    #\"Valor Substituído\" = Table.ReplaceValue(#\"Texto Aparado\",\"h\",\"\",Replacer.ReplaceText,{\"Duração\"}),",
+                "    #\"Valor Substituído1\" = Table.ReplaceValue(#\"Valor Substituído\",\"m\",\"\",Replacer.ReplaceText,{\"Duração\"}),",
+                "    #\"Dividir Coluna por Delimitador\" = Table.SplitColumn(#\"Valor Substituído1\", \"Duração\", Splitter.SplitTextByDelimiter(\" \", QuoteStyle.Csv), {\"Duração.1\", \"Duração.2\"}),",
+                "    #\"Tipo Alterado3\" = Table.TransformColumnTypes(#\"Dividir Coluna por Delimitador\",{{\"Duração.1\", Int64.Type}, {\"Duração.2\", Int64.Type}}),",
+                "    #\"Colunas Renomeadas4\" = Table.RenameColumns(#\"Tipo Alterado3\",{{\"Duração.1\", \"Duração em horas\"}, {\"Duração.2\", \"Duração em minutos\"}}),",
+                "    #\"Personalização Adicionada\" = Table.AddColumn(#\"Colunas Renomeadas4\", \"Duração total em minutos\", each ([Duração em horas]*60) + [Duração em minutos]),",
+                "    #\"Colunas Reordenadas\" = Table.ReorderColumns(#\"Personalização Adicionada\",{\"Id\", \"título\", \"ano\", \"Duração em horas\", \"Duração em minutos\", \"filmes do IMDb\", \"Avaliação do IMDb\", \"votação\", \"budget\", \"gross_world_wide\", \"gross_us_canada\", \"gross_opening_weekend\", \"director\", \"writer\", \"star\", \"genre\", \"Duração total em minutos\", \"country_origin\", \"filming_location\", \"production_company\", \"language\", \"ganhador\", \"nomination\", \"oscar\"}),",
+                "    #\"Colunas Removidas1\" = Table.RemoveColumns(#\"Colunas Reordenadas\",{\"Duração em horas\", \"Duração em minutos\"}),",
+                "    #\"Colunas Reordenadas1\" = Table.ReorderColumns(#\"Colunas Removidas1\",{\"Id\", \"título\", \"ano\", \"Duração total em minutos\", \"filmes do IMDb\", \"Avaliação do IMDb\", \"votação\", \"budget\", \"gross_world_wide\", \"gross_us_canada\", \"gross_opening_weekend\", \"director\", \"writer\", \"star\", \"genre\", \"country_origin\", \"filming_location\", \"production_company\", \"language\", \"ganhador\", \"nomination\", \"oscar\"}),",
+                "    #\"Valor Substituído2\" = Table.ReplaceValue(#\"Colunas Reordenadas1\",\"\",null,Replacer.ReplaceValue,{\"filming_location\"}),",
+                "    #\"Coluna Condicional Adicionada\" = Table.AddColumn(#\"Valor Substituído2\", \"curta ou duradoura\", each if [Duração total em minutos] <= 65 then \"curta metragem\" else \"longa metragem\"),",
+                "    #\"Colunas Reordenadas2\" = Table.ReorderColumns(#\"Coluna Condicional Adicionada\",{\"Id\", \"título\", \"ano\", \"Duração total em minutos\", \"curta ou duradoura\", \"filmes do IMDb\", \"Avaliação do IMDb\", \"votação\", \"budget\", \"gross_world_wide\", \"gross_us_canada\", \"gross_opening_weekend\", \"director\", \"writer\", \"star\", \"genre\", \"country_origin\", \"filming_location\", \"production_company\", \"language\", \"ganhador\", \"nomination\", \"oscar\"})",
+                "in",
+                "    #\"Colunas Reordenadas2\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_03a0c6f0-ce19-40e1-9209-48427a5b1cc8",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "9577560e-5d23-4253-9481-2f4b886945c3",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Ano",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "73aa4028-7335-4065-9698-6b2717ac9fc2",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "215e47d3-98d0-445e-9cc2-77b33c2267d9",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Mês",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "61994a53-d38c-4cc4-810b-f034f921476d",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "c4c5f21c-6ef4-408d-af02-38c5e461e85c",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Trimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Trim \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "7fd0e239-48f4-4f15-b47a-45c4e49d1183",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Dia",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "1992b0d3-af9d-4ad0-b9bf-72f4f68eefaf",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hierarquia de datas",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Ano",
+                "column": "Ano",
+                "lineageTag": "0aa5c052-8301-4f76-a675-87ca2df49532",
+                "ordinal": 0
+              },
+              {
+                "name": "Trimestre",
+                "column": "Trimestre",
+                "lineageTag": "a36f48f3-d44e-4900-9d8d-cdfef0f432dc",
+                "ordinal": 1
+              },
+              {
+                "name": "Mês",
+                "column": "Mês",
+                "lineageTag": "c9f7d953-c2b3-4fd6-9bc7-86e0657d16ef",
+                "ordinal": 2
+              },
+              {
+                "name": "Dia",
+                "column": "Dia",
+                "lineageTag": "f32bc46e-df4b-4d12-a1c3-44ffda5a0706",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "d2767598-7695-415b-bf8d-2f9ee8a7e173"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "9636960f-ef06-4881-88a0-8cb25b1d8e74",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_03a0c6f0-ce19-40e1-9209-48427a5b1cc8",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
